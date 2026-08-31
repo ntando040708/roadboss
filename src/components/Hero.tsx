@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -34,26 +36,24 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Visual - Car Image Placeholder */}
+          {/* Visual - Real Car Image */}
           <div className="relative">
-            <div className="relative bg-gradient-to-br from-black-light to-black rounded-2xl p-8 border border-gold/20">
-              <div className="aspect-[4/3] bg-gradient-to-br from-gray-900 to-black-light rounded-xl flex items-center justify-center overflow-hidden">
-                <div className="text-center p-8">
-                  <svg
-                    className="w-32 h-32 mx-auto text-gold/60 mb-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M8 17h.01M16 17h.01M3 11l1.5-5A2 2 0 016.4 4.5h11.2a2 2 0 011.9 1.5L21 11M3 11v6a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-6M3 11h18"
-                    />
-                  </svg>
-                  <p className="text-gold/80 font-medium">Your Vehicle Here</p>
-                  <p className="text-gray-500 text-sm mt-2">Earning you passive income</p>
+            <div className="relative bg-gradient-to-br from-black-light to-black rounded-2xl p-3 border border-gold/20">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
+                <Image
+                  src="/images/hero-car.jpg"
+                  alt="Sleek car driving on an open road at sunset - managed by Roadboss Fleet Management"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                {/* Subtle gradient for text legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                {/* Caption */}
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="text-white font-semibold">Your asset on the road, earning</p>
+                  <p className="text-gray-300 text-sm">Managed, maintained and monitored by Roadboss</p>
                 </div>
               </div>
               {/* Floating badge */}
